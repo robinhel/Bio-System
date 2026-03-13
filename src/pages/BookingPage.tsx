@@ -179,7 +179,7 @@ export default function BookingPage() {
             .then(screeningData => {
                 console.log("Hämtad screening:", screeningData);
                 setScreening(screeningData);
-                setSelectedDate(screeningData.startTime.split('T')[0]);
+                setSelectedDate(screeningData.startTime.split(' ')[0]);
                 fetch(`/api/movies/${screeningData.movieId}`)
                     .then(res => res.json())
                     .then(movieData => {
@@ -242,7 +242,7 @@ export default function BookingPage() {
         s => s.movieId === Number(movie?.id)
     );
     const dates = [...new Set(
-        movieScreenings.map(s => s.startTime.split("T")[0])
+        movieScreenings.map(s => s.startTime.split(" ")[0])
     )];
 
 
@@ -329,7 +329,7 @@ export default function BookingPage() {
 
                                 if (screening.movieId !== Number(movie?.id)) return null;
 
-                                const dateKey = screening.startTime.split("T")[0];
+                                const dateKey = screening.startTime.split(" ")[0];
 
                                 if (dateKey !== selectedDate) return null;
 
