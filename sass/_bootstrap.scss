@@ -8,10 +8,9 @@ $navbar-dark-hover-color: rgba(white, .9) !default;
 $primary: rgb(104, 15, 15);
 
 // Skapa en variabel för din gradient
-$film-gradient: linear-gradient(90deg, rgba(110, 26, 26, 0.774) 0%, rgba(13, 6, 56, 0.874) 100%);
+$film-gradient: radial-gradient(circle at top, #410000 0%, #010820 100%);
 $enable-negative-margins: true;
-
-// Import bootstrap
+// Import bootstrap radial-gradient(circle at top, #410000 0%, #010820 100%)
 @import '../node_modules/bootstrap/scss/bootstrap.scss';
 
 // Applicera gradienten på navbaren

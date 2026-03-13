@@ -65,7 +65,10 @@ export default function Footer() {
         <hr className="H-line" />
 
         <Row>
-          <Col className="copyright text-center">
+          <Col className="Logo text-start">
+             ♖ Bio Borgen
+          </Col>
+          <Col className="copyright text-end">
             © {new Date().getFullYear()} Bio Borgen | All Rights Reserved
           </Col>
         </Row>
