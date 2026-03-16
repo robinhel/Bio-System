@@ -45,9 +45,12 @@ export default function Header() {
                 <Nav.Link
                   as={Link} key={i} to={path}
                   className={isActive(path) ? 'active' : ''}
-                  /* close menu after selection*/
                   onClick={() => setTimeout(() => setExpanded(false), 200)}
-                >{menuLabel}</Nav.Link>
+                >
+                  {path === '/Profile'
+                    ? <><i className="bi bi-person-fill me-1" aria-hidden="true" />{menuLabel}</>
+                    : menuLabel}
+                </Nav.Link>
             )}
           </Nav>
         </Navbar.Collapse>

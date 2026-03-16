@@ -7,6 +7,7 @@ import '../sass/index.scss';
 import routes from './routes';
 import App from './App';
 import { AuthProvider } from './utils/AuthContext';  // ← lägg till
+import "bootstrap-icons/font/bootstrap-icons.css";
 
 // Create a router using settings/content from 'routes.tsx'
 const router = createBrowserRouter([
