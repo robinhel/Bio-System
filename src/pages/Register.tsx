@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
+
 
 RegisterPage.route = {
     path: '/register-page',
@@ -66,6 +67,10 @@ export default function RegisterPage() {
                 />
 
                 <button type="submit" className="auth-btn">Skapa Konto</button>
+
+                <Link className="auth-link" to="/login-page">
+                    <button className="auth-btn">Har redan konto?</button>
+                </Link>
             </form>
         </div>
     </>;

@@ -66,11 +66,12 @@ export default function LoginPage() {
 
                 {error && <p className="auth-error">{error}</p>}
                 <button type="submit" className="auth-btn">Logga In</button>
+                <Link className="auth-link" to="/register-page">
+                    <button className="auth-btn">Bli medlem</button>
+                </Link>
             </form>
         </div>
 
-        <Link className="auth-link" to="/register-page">
-            <button className="auth-btn">Bli medlem</button>
-        </Link>
+
     </>;
 }
