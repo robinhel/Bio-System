@@ -3,49 +3,31 @@ namespace WebApp;
 public static class BookingRoutes
 {
 
-    public static void Start()
+  public static void Start()
+  {
+    App.MapPost("/api/bookings", (HttpContext context, JsonElement bodyJson) =>
     {
-        App.MapPost("/api/bookings", (HttpContext context, JsonElement bodyJson) =>
-{
-    var body = JSON.Parse(bodyJson.ToString());
-    var user = Session.Get(context, "user");
+      var body = JSON.Parse(bodyJson.ToString());
+      string bkg = "BKG-" + Guid.NewGuid().ToString().Substring(0, 6).ToUpper();
+      body.bookingNumber = bkg;
 
-    // Bestäm vilken e-post som ska användas
-    // Om inloggad: använd sessionens mail. Annars: använd mailen från formuläret.
-    string customerEmail = user != null ? (string)user.email : (string)body.email;
-    
-    // Vi vill nog ändå ha ett userId i databasen om man är inloggad, 
-    // men tillåta null om man är gäst.
-    var userId = user != null ? user.id : null;
+      SQLQuery("INSERT INTO bookings (userId, screeningId, bookingNumber, totalPrice, email) VALUES (@userId, @screeningId, @bookingNumber, @totalPrice, @email)", body);
 
-    if (string.IsNullOrEmpty(customerEmail)) {
-        return RestResult.Parse(context, new { error = "E-postadress saknas." });
-    }
+      var result = SQLQueryOne("SELECT id FROM bookings WHERE bookingNumber = @bookingNumber", body);
 
-    // Här kör ni er SQL Query. 
-    // Obs: Se till att din databas-tabell tillåter att userId är NULL
-    var result = SQLQueryOne(@"
-        INSERT INTO bookings (userId, screeningId, totalTickets, guestEmail) 
-        VALUES (@userId, @screeningId, @totalTickets, @guestEmail) 
-        RETURNING id", 
-        new { 
-            userId, 
-            body.screeningId, 
-            body.totalTickets,
-            guestEmail = customerEmail // Spara mailen så ni vet vem som bokat
-        }
-    );
+      if (result != null)
+      {
+        result.bookingNumber = bkg;
+        EmailService.SendEmail((string)body.email, "Bokningsbekräftelse", $"Ditt nummer är: {bkg}");
+      }
 
-    if (result != null) {
-        try {
-            EmailService.SendEmail(customerEmail, "Bokningsbekräftelse", 
-                $"<h1>Tack för din bokning!</h1><p>Ditt bokningsnummer är <b>{result.id}</b>.</p>");
-        } catch (Exception ex) {
-            Console.WriteLine("Mailfel: " + ex.Message);
-        }
-    }
-
-    return RestResult.Parse(context, result);
-});
+      return RestResult.Parse(context, result);
+    });
+  }
 }
-}
+
+
+
+
+
+

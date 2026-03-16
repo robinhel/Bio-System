@@ -119,7 +119,7 @@ public static class DbQuery
 
         CREATE TABLE IF NOT EXISTS bookings (
             id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
-            userId INT NOT NULL,
+            userId INT,
             screeningId INT NOT NULL,
             bookingNumber VARCHAR(20) NOT NULL,
             totalPrice DECIMAL(10,2) NOT NULL,
