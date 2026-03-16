@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Form } from 'react-bootstrap';
 import Alert from 'react-bootstrap/Alert';
 import Button from 'react-bootstrap/Button';
 import 'bootstrap-icons/font/bootstrap-icons.css';
+import { useContext } from "react";
+import { useAuth } from "../utils/AuthContext";
 
 
 
@@ -30,6 +32,7 @@ interface Screening {
 
 interface users {
     email: string;
+    userid: number;
 }
 
 
@@ -38,6 +41,7 @@ interface users {
 export default function BookingPage() {
 
     const { screeningId } = useParams<{ screeningId: string }>();
+    const { user } = useAuth();
     const navigate = useNavigate();
     const [movie, setMovie] = useState<Movie | null>(null);
     const [selectedDate, setSelectedDate] = useState<string | null>(null);
@@ -53,16 +57,21 @@ export default function BookingPage() {
 
     const [occupiedSeatsIds, setOccupiedSeatsIds] = useState<any[]>([]); // alla stolar i salongen
     const [allSeats, setAllSeats] = useState<any[]>([]); // id på stolar som är bokade
-    const bigTheater = [8, 9, 10, 10, 10, 10, 12, 12]; // Stora
+    const bigTheater = [8, 9, 10, 10, 10, 10, 12, 12];
     const smallTheater = [6, 8, 9, 10, 10, 12];
     const [email, setEmail] = useState("");
+    const[showLimitWarning, setShowLimitWarning] = useState(false);
+    const [maxSeatsWarning, setMaxSeatsWarning] = useState(false);
+    const [selectedTime, setSelectedTime] = useState<string[]>([]);
+    const [selectedSeats, setSelectedSeats] = useState<number[]>([]);
 
     const addAdult = () => {
         if (adult + pensioner + kid < 8) {
             setAdult(adult + 1);
         }
         else {
-            alert("Max 8 biljetter per bokning.");
+            setShowLimitWarning(true);
+            setTimeout(() => setShowLimitWarning(false), 3000);
         }
 
 
@@ -80,7 +89,8 @@ export default function BookingPage() {
             setPensioner(pensioner + 1);
         }
         else {
-            alert("Max 8 biljetter per bokning.");
+            setShowLimitWarning(true);
+            setTimeout(() => setShowLimitWarning(false), 3000);
         }
 
     }
@@ -95,7 +105,8 @@ export default function BookingPage() {
             setKid(kid + 1);
         }
         else {
-            alert("Max 8 biljetter per bokning.");
+            setShowLimitWarning(true);
+            setTimeout(() => setShowLimitWarning(false), 3000);
         }
 
     }
@@ -121,7 +132,7 @@ export default function BookingPage() {
         ];
 
         const bookingData = {
-            userId: 1,
+            userId: user ? user.id : null,
             screeningId: parseInt(screeningId || "0"),
             totalPrice: totalPrice,
             email: email,
@@ -179,7 +190,7 @@ export default function BookingPage() {
             .then(screeningData => {
                 console.log("Hämtad screening:", screeningData);
                 setScreening(screeningData);
-                setSelectedDate(screeningData.startTime.split('T')[0]);
+                setSelectedDate(screeningData.startTime.split(' ')[0]);
                 fetch(`/api/movies/${screeningData.movieId}`)
                     .then(res => res.json())
                     .then(movieData => {
@@ -191,7 +202,7 @@ export default function BookingPage() {
 
     useEffect(() => {
         async function loadSeats() {
-            setOccupiedSeatsIds([]); // nullar gamla sätes id:en
+            /* setOccupiedSeatsIds([]); */ // nullar gamla sätes id:en
 
             const screeningRes = await fetch(`/api/screenings/${screeningId}`);
             const screeningData = await screeningRes.json();
@@ -204,7 +215,15 @@ export default function BookingPage() {
             const data = await res2.json();
             setOccupiedSeatsIds(data.map((item: any) => item.seatId));
         }
-        if (screeningId) loadSeats();
+        if (screeningId) {
+            loadSeats();
+            
+            const interval = setInterval(() => {
+                loadSeats();
+            }, 5000);
+
+            return() => clearInterval(interval);
+        }
     }, [screeningId])
 
     useEffect(() => {
@@ -220,8 +239,6 @@ export default function BookingPage() {
 
         }
     }, [movie?.id])
-    const [selectedTime, setSelectedTime] = useState<string[]>([]);
-    const [selectedSeats, setSelectedSeats] = useState<number[]>([]);
     const totalTickets = adult + pensioner + kid;
 
     const handleSeatClick = (seatId: number) => {
@@ -232,7 +249,8 @@ export default function BookingPage() {
             setSelectedSeats([...selectedSeats, seatId]);
         }
         else {
-            alert(`Du har endast valt ${totalTickets} biljett. Lägg till fler biljetter för att boka fler platser. `)
+            setMaxSeatsWarning(true);
+            setTimeout(() => setMaxSeatsWarning(false), 3000);
         }
     }
 
@@ -242,18 +260,43 @@ export default function BookingPage() {
         s => s.movieId === Number(movie?.id)
     );
     const dates = [...new Set(
-        movieScreenings.map(s => s.startTime.split("T")[0])
+        movieScreenings.map(s => s.startTime.split(" ")[0])
     )];
-
-
-
-
-
 
     return (
         <>
+         {/* =============== ALERTS ====================  */}
+        {showLimitWarning && (
+            <div className="position-fixed start-0 end-0 d-flex justify-content-center" style={{ zIndex: 9999, top: '10%' }}>
+                <Alert 
+                    variant="danger" 
+                    onClose={() => setShowLimitWarning(false)} 
+                    dismissible
+                    className="shadow-lg"
+                    style={{ minWidth: '300px' }}
+                >
+                    <i className="bi bi-exclamation-triangle-fill me-2"></i>
+                    Max 8 biljetter per bokning.
+                </Alert>
+            </div>
+        )}
+        {maxSeatsWarning && (
+            <div className="position-fixed start-0 end-0 d-flex justify-content-center" style={{ zIndex: 9999, top: '10%' }}>
+                <Alert 
+                    variant="danger" 
+                    onClose={() => setMaxSeatsWarning(false)} 
+                    dismissible
+                    className="shadow-lg"
+                    style={{ minWidth: '300px' }}
+                >
+                    <i className="bi bi-exclamation-triangle-fill me-2"></i>
+                    {totalTickets === 1 ? `Du har endast valt ${totalTickets} biljett. Lägg till fler biljetter för att boka fler platser.` : `Du har endast valt ${totalTickets} biljetter. Lägg till fler biljetter för att boka fler platser.`}
+                </Alert>
+            </div>
+        )}
+        {/* =============== ALERTS END ====================  */}
             <div className="booking-page">
-                <h1>Bokning för {movie?.Title}</h1>
+                            <h1>Bokning för {movie?.Title}</h1>
                 <div className="bookingdetail">
                     <div className="theater-layout">
                         <div className="theater-screen">
@@ -279,7 +322,7 @@ export default function BookingPage() {
                                                             type="checkbox"
                                                             className="Visually-hidden"
                                                             checked={isSelected}
-                                                            onChange={() => handleSeatClick(seat.id.toString())}
+                                                            onChange={() => handleSeatClick(seat.id)}
                                                             disabled={totalTickets === 0 || isOccupied}
                                                         />
                                                         <span>
@@ -321,61 +364,46 @@ export default function BookingPage() {
                         })}
                     </div>
                 </div>
-                {selectedDate && (
-                    <div className="details-times">
-                        <h1>Tider</h1>
-
-                        <div className="details-time-slots">
-                            {movieScreenings.map(screening => {
-
-                                if (screening.movieId !== Number(movie?.id)) return null;
-
-                                const dateKey = screening.startTime.split("T")[0];
-
-                                if (dateKey !== selectedDate) return null;
-
-                                const start = new Date(screening.startTime);
-                                const end = new Date(screening.endTime);
-
-                                const timeSpan =
-                                    start.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) +
-                                    " - " +
-                                    end.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-
-                    return (
-                        <Link
-                            key={screening.id}
-                            to={`/booking-page/${screening.id}`}
-                            className={`details-time-button ${parseInt(screeningId || "0") === screening.id ? "active" : ""}`}
-                        >
-                            <span className="details-salong">
-                                Salong {screening.theaterId}
-                            </span>
-                            <span className="details-time">
-                                {timeSpan}
-                            </span>
-                        </Link>
-                    );
-                            })}
-                        </div>
-                    </div>
-
-                )}
-                {/* <div className="date-row">
-                        {dates.map(date => (
-                            <button
-                                key={date}
-                                className={`date-button ${selectedDate === date ? "active" : ""}`}
-                                onClick={() => setSelectedDate(date)}
-                            >
-                                {date}
-                            </button>
-                        ))}
-                    </div> */}
-
-
-
-
+                        {selectedDate && (
+                            <div className="details-times">
+                                <h1>Tider</h1>
+        
+                                <div className="details-time-slots">
+                                    {movieScreenings.map(screening => {
+        
+                                        if (screening.movieId !== Number(movie?.id)) return null;
+        
+                                        const dateKey = screening.startTime.split(" ")[0];
+        
+                                        if (dateKey !== selectedDate) return null;
+        
+                                        const start = new Date(screening.startTime);
+                                        const end = new Date(screening.endTime);
+        
+                                        const timeSpan =
+                                            start.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) +
+                                            " - " +
+                                            end.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        
+                            return (
+                                <Link
+                                    key={screening.id}
+                                    to={`/booking-page/${screening.id}`}
+                                    className={`details-time-button ${parseInt(screeningId || "0") === screening.id ? "active" : ""}`}
+                                >
+                                    <span className="details-salong">
+                                        Salong {screening.theaterId}
+                                    </span>
+                                    <span className="details-time">
+                                        {timeSpan}
+                                    </span>
+                                </Link>
+                            );
+                                    })}
+                                </div>
+                            </div>
+        
+                        )}
 
                 <div className="ticket-selector">
                     <h1>Välj biljetter</h1>
@@ -449,6 +477,7 @@ export default function BookingPage() {
                             {kid > 0 && <p>🎟️ {kid} Barn</p>}
                         </div>
                         <p>📍 {selectedSeats.length > 0 ? ` Valda platser: ${selectedSeats.join(", ")} ` : "Inga valda platser."}</p>
+                        <p>Salong: {screening?.theaterId}</p>
                         <p> {totalPrice > 0 && `💵 ${totalPrice}kr`} (betalning sker på plats) </p>
 
                         {screening && (
@@ -464,7 +493,6 @@ export default function BookingPage() {
                         )}
                         <hr />
                         <div className="d-flex justify-content-end">
-
                         </div>
                     </Alert>
                     {!show && <Button onClick={() => setShow(true)}>Öppna mig</Button>}

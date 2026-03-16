@@ -5,6 +5,7 @@ interface UserType {
     firstName: string;
     lastName: string;
     role: string;
+    id: number;
 }
 interface AuthContextType {
     user: UserType | null;
