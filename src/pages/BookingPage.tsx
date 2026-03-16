@@ -9,9 +9,8 @@ import 'bootstrap-icons/font/bootstrap-icons.css';
 
 BookingPage.route = {
     path: '/booking-page/:screeningId',
-
-
 };
+
 interface Movie {
     id: number;
     Title: string;
