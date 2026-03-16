@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { Form } from 'react-bootstrap';
 import Alert from 'react-bootstrap/Alert';
 import Button from 'react-bootstrap/Button';
 import 'bootstrap-icons/font/bootstrap-icons.css';
+import { useContext } from "react";
+import { useAuth } from "../utils/AuthContext";
 
 
 
@@ -31,6 +33,7 @@ interface Screening {
 
 interface users {
     email: string;
+    userid: number;
 }
 
 
@@ -39,6 +42,7 @@ interface users {
 export default function BookingPage() {
 
     const { screeningId } = useParams<{ screeningId: string }>();
+    const { user } = useAuth();
     const navigate = useNavigate();
     const [movie, setMovie] = useState<Movie | null>(null);
     const [selectedDate, setSelectedDate] = useState<string | null>(null);
@@ -129,7 +133,7 @@ export default function BookingPage() {
         ];
 
         const bookingData = {
-            userId: 1,
+            userId: user ? user.id : null,
             screeningId: parseInt(screeningId || "0"),
             totalPrice: totalPrice,
             email: email,
