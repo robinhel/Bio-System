@@ -52,9 +52,22 @@ public static class LoginRoutes
                 role = dbUser.role
             });
 
+            Console.WriteLine("Provar skicka mail.");
+            try
+            {
+                EmailService.SendEmail(body.email, "Login", $"<h1>Hej {body.email}!</h1> <br> <p>Du har lyckats logga in.</p>");
+                Console.WriteLine("Mail skickat!");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Mail misslyckades: " + ex.Message);
+            }
+
             // Return the user
             return RestResult.Parse(context, dbUser!);
         });
+
+
 
         App.MapGet("/api/login", (HttpContext context) =>
         {
@@ -105,5 +118,6 @@ public static class LoginRoutes
 
             return RestResult.Parse(context, result);
         });
+
     }
 }

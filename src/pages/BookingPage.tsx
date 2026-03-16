@@ -11,9 +11,8 @@ import { useAuth } from "../utils/AuthContext";
 
 BookingPage.route = {
     path: '/booking-page/:screeningId',
-
-
 };
+
 interface Movie {
     id: number;
     Title: string;
@@ -136,8 +135,7 @@ export default function BookingPage() {
             userId: user ? user.id : null,
             screeningId: parseInt(screeningId || "0"),
             totalPrice: totalPrice,
-            email: email,
-            bookingNumber: "BKG-" + Math.random().toString(36).substring(7).toUpperCase(),
+            email: email
         };
 
         const res = await fetch('/api/bookings', {
@@ -148,11 +146,13 @@ export default function BookingPage() {
 
         if (res.ok) {
             const savedBooking = await res.json();
+            console.log("backend svarar:", savedBooking);  // felsökning
 
             const newId = savedBooking.id;
 
-            if (!newId) {
-                alert("ID saknas");
+
+            if (newId === undefined || newId === null) {
+                alert("Kunde inte hämta bokningsID från servern.");
                 return;
             }
 

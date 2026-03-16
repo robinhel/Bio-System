@@ -12,6 +12,7 @@ public static class Server
         FileServer.Start();
         LoginRoutes.Start();
         OccupiedSeats.Start();
+        BookingRoutes.Start();
         getScreeningDates.Start();
         RestApi.Start();
         Session.Start();
