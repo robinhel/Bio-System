@@ -19,7 +19,7 @@ const router = createBrowserRouter([
   }
 ]);
 
-// Create the React root element
+
 createRoot(document.querySelector('#root')!).render(
   <StrictMode>
     <AuthProvider>
