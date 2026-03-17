@@ -1,0 +1,29 @@
+  .test-container
+  {
+    margin: 0 auto;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    .knappar
+    {
+      align-items: center;
+      width: 75%;
+      display: flex;
+      outline: solid red 3px;
+      justify-content: space-between;
+      flex-direction: row;
+      .hogersida
+      {
+        flex-direction: row;
+        display: flex;
+        gap: 15px;
+      }
+      p
+      {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+  }

@@ -156,6 +156,7 @@ export default function BookingPage() {
                 return;
             }
 
+            
             for (let i = 0; i < selectedSeats.length; i++) {
                 await fetch('/api/bookingSeats', {
                     method: 'POST',
@@ -168,6 +169,10 @@ export default function BookingPage() {
                     })
                 });
             }
+            
+            await fetch(`/api/bookings/${newId}/send-confirmation`, {
+                method: "POST",
+            });
 
             navigate(`/bookingconfirmation/${newId}`, {
                 state: {
