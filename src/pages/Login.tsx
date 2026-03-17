@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../utils/AuthContext';
 
 LoginPage.route = {
     path: '/login-page',
@@ -7,21 +9,69 @@ LoginPage.route = {
 };
 
 export default function LoginPage() {
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [error, setError] = useState('');
+    const navigate = useNavigate();
+    const { setUser } = useAuth();
+
+    const errorMessages: Record<string, string> = {
+        'No such user.': 'Det finns inget konto med den e-postadressen.',
+        'Password mismatch.': 'Fel lösenord.',
+        'A user is already logged in.': 'En användare är redan inloggad.',
+    };
+
+    async function handleLogin(e: React.FormEvent) {
+        e.preventDefault();
+        setError('');
+
+        const response = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ email, password }),
+        });
+
+        const data = await response.json();
+
+        if (response.ok && !data.error) {
+            setUser(data);
+            navigate('/');
+        } else {
+            const msg = data?.error;
+            setError(errorMessages[msg] ?? msg ?? 'Något gick fel, försök igen.');
+        }
+    }
+
     return <>
         <div className="auth-page">
-            <h1 className="auth-title">Logga In</h1>
+            <form onSubmit={handleLogin}>
+                <h1 className="auth-title">Logga In</h1>
 
-            <p className="auth-label">E-post (användarnamn)</p>
-            <input type="text" />
+                <p className="auth-label">E-post</p>
+                <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                />
 
-            <p className="auth-label">Lösenord</p>
-            <input type="password" /><br />
+                <p className="auth-label">Lösenord</p>
+                <input
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                /><br />
 
-            <button className="auth-btn">Logga In</button>
+                {error && <p className="auth-error">{error}</p>}
+                <button type="submit" className="auth-btn">Logga In</button>
+                <Link className="auth-link" to="/register-page">
+                    <button className="auth-btn">Bli medlem</button>
+                </Link>
+            </form>
         </div>
 
-        <Link className="auth-link" to="/register-page">
-            <button className="auth-btn">Klicka här för att registrera ett nytt konto</button>
-        </Link>
+
     </>;
 }

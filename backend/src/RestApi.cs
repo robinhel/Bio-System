@@ -4,6 +4,43 @@ public static class RestApi
 {
     public static void Start()
     {
+
+        //------------------------------------------------------------custom endpoints---------------------------------------------------------------
+
+        App.MapGet("/api/bookings/bnum/{bookingNumber}", (
+            HttpContext context, string bookingNumber
+        ) =>
+            RestResult.Parse(context, SQLQueryOne(
+                $"SELECT * FROM bookings WHERE bookingNumber = @bookingNumber",
+            new { bookingNumber },
+                context
+            ))
+        );
+
+        App.MapPut("/api/bookings/bnum/{bookingNumber}/cancel", (
+            HttpContext context, string bookingNumber
+        ) =>
+        {
+            SQLQueryOne(
+        "UPDATE bookings SET isAvailable = 0 WHERE bookingNumber = @bookingNumber",
+        new { bookingNumber },
+        context
+    );
+
+            SQLQueryOne(
+        @"DELETE FROM bookingSeats
+          WHERE bookingId = (
+              SELECT id FROM bookings
+              WHERE bookingNumber = @bookingNumber
+          )",
+        new { bookingNumber },
+        context);
+
+            return RestResult.Parse(context, Obj(new { success = true }));
+        });
+
+        //----------------------------------------------------------Färdiga endpoints-----------------------------------------------------------------
+
         App.MapPost("/api/{table}", (
             HttpContext context, string table, JsonElement bodyJson
         ) =>
@@ -18,11 +55,12 @@ public static class RestApi
             if (!result.HasKey("error"))
             {
                 // Get the insert id and add to our result
-                result.insertId = SQLQueryOne(
+                result.id = SQLQueryOne( // changed from result.InsertID to result.id
                     @$"SELECT id AS __insertId 
                        FROM {table} ORDER BY id DESC LIMIT 1"
                 ).__insertId;
             }
+
             return RestResult.Parse(context, result);
         });
 
@@ -71,5 +109,8 @@ public static class RestApi
                 context
             ))
         );
+
+
+
     }
 }

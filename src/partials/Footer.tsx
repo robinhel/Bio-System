@@ -5,8 +5,44 @@ import { Link } from "react-router-dom";
 
 export default function Footer() {
   return (
+<<<<<<< HEAD
     <footer className="site-footer">
 
+=======
+    <footer className='footer'>
+      <Container>
+        <Row className="footer-logo-row">
+          <Col xs="auto">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
+              <IonIcon icon={logoFacebook} />
+            </a>
+          </Col>
+          <Col xs="auto">
+            <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer">
+              <IonIcon icon={logoTwitter} />
+            </a>
+          </Col>
+          <Col xs="auto">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+              <IonIcon icon={logoInstagram} />
+            </a>
+          </Col>
+          <Col xs="auto">
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+              <IonIcon icon={logoLinkedin} />
+            </a>
+          </Col>
+        </Row>
+      </Container>
+      <Container>
+        <Row className="footer-link-row">
+          <Col xs="auto"><Link to="/">Hem</Link></Col>
+          <Col xs="auto"><Link to="/about-us">Om Oss</Link></Col>
+          <Col xs="auto"><Link to="/team">Teamet</Link></Col>
+          <Col xs="auto"><Link to="/contact">Kontakta oss</Link></Col>
+        </Row>
+      </Container>
+>>>>>>> origin/main
       <Container fluid>
         
         <Row className="justify-content-start footer-socials">
@@ -65,10 +101,14 @@ export default function Footer() {
         <hr className="H-line" />
 
         <Row>
+<<<<<<< HEAD
           <Col className="Logo text-start">
              ♖ Bio Borgen
           </Col>
           <Col className="copyright text-end">
+=======
+          <Col className="footer-copyright-row">
+>>>>>>> origin/main
             © {new Date().getFullYear()} Bio Borgen | All Rights Reserved
           </Col>
         </Row>

@@ -6,7 +6,8 @@ import { createBrowserRouter, RouterProvider }
 import '../sass/index.scss';
 import routes from './routes';
 import App from './App';
-import startPage from './pages/StartPage';
+import { AuthProvider } from './utils/AuthContext';  // ← lägg till
+import "bootstrap-icons/font/bootstrap-icons.css";
 
 // Create a router using settings/content from 'routes.tsx'
 const router = createBrowserRouter([
@@ -21,6 +22,8 @@ const router = createBrowserRouter([
 // Create the React root element
 createRoot(document.querySelector('#root')!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
   </StrictMode>
 );

@@ -8,7 +8,11 @@ $navbar-dark-hover-color: rgba(white, .9) !default;
 $primary: rgb(104, 15, 15);
 
 // Skapa en variabel för din gradient
+<<<<<<< HEAD
 $film-gradient: radial-gradient(circle at top, #410000 0%, #010820 100%);
+=======
+$film-gradient: linear-gradient(90deg, rgba(110, 26, 26, 0.756) 0%, rgba(13, 6, 56, 0.874) 100%);
+>>>>>>> origin/main
 $enable-negative-margins: true;
 // Import bootstrap radial-gradient(circle at top, #410000 0%, #010820 100%)
 @import '../node_modules/bootstrap/scss/bootstrap.scss';
@@ -24,7 +28,36 @@ $enable-negative-margins: true;
   margin-top: 20px;
   margin-left: 22px;
   margin-right: 22px;
+
 }
+
+.navbar-nav {
+  width: 100%;
+  display: flex;
+}
+
+.nav-link[href="/login-page"] {
+  margin-left: auto !important;
+  padding-left: 20px;
+  order: 1;
+  font-weight: bold;
+
+  &:hover {
+    color: rgb(94, 2, 2);
+  }
+}
+
+.nav-link[href="/Profile"] {
+  margin-left: auto !important;
+  padding-left: 20px;
+  order: 1;
+  font-weight: bold;
+
+  &:hover {
+    color: rgb(94, 2, 2);
+  }
+}
+
 
 // Override some Bootstrap defaults
 .navbar-brand {
@@ -53,4 +86,3 @@ p {
   background-color: rgb(85, 7, 7);
   color: black
 }
-

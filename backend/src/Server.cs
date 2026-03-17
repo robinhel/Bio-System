@@ -11,6 +11,9 @@ public static class Server
         ErrorHandler.Start();
         FileServer.Start();
         LoginRoutes.Start();
+        OccupiedSeats.Start();
+        BookingRoutes.Start();
+        getScreeningDates.Start();
         RestApi.Start();
         Session.Start();
         // Start the server on port 3001

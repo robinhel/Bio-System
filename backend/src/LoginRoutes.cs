@@ -1,4 +1,5 @@
 namespace WebApp;
+
 public static class LoginRoutes
 {
     private static Obj GetUser(HttpContext context)
@@ -42,11 +43,31 @@ public static class LoginRoutes
 
             // Add the user to the session, without password
             dbUser.Delete("password");
-            Session.Set(context, "user", dbUser);
+            Session.Set(context, "user", new
+            {
+                id = dbUser.id,
+                email = dbUser.email,
+                firstName = dbUser.firstName,
+                lastName = dbUser.lastName,
+                role = dbUser.role
+            });
+
+            Console.WriteLine("Provar skicka mail.");
+            try
+            {
+                EmailService.SendEmail(body.email, "Login", $"<h1>Hej {body.email}!</h1> <br> <p>Du har lyckats logga in.</p>");
+                Console.WriteLine("Mail skickat!");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Mail misslyckades: " + ex.Message);
+            }
 
             // Return the user
             return RestResult.Parse(context, dbUser!);
         });
+
+
 
         App.MapGet("/api/login", (HttpContext context) =>
         {
@@ -67,5 +88,36 @@ public static class LoginRoutes
                 new { status = "Successful logout." }
             );
         });
+
+        App.MapGet("/api/generate-hash", () =>
+        {
+            return Password.Encrypt("123");
+        });
+
+        App.MapPost("/api/register", (HttpContext context, JsonElement bodyJson) =>
+        {
+            var body = JSON.Parse(bodyJson.ToString());
+
+            // Check if email is already taken
+            var existing = SQLQueryOne(
+                "SELECT id FROM users WHERE email = @email",
+                new { body.email }
+            );
+            if (existing != null)
+            {
+                return RestResult.Parse(context, new { error = "Email already in use." });
+            }
+
+            // Hash the password before storing
+            var hashed = Password.Encrypt((string)body.password);
+
+            var result = SQLQueryOne(
+                "INSERT INTO users (email, password, firstName, lastName) VALUES (@email, @password, @firstName, @lastName)",
+                new { body.email, password = hashed, body.firstName, body.lastName }
+            );
+
+            return RestResult.Parse(context, result);
+        });
+
     }
 }
