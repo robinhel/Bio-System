@@ -14,6 +14,7 @@ import CancelBookingPage from './pages/CancelBooking.tsx';
 import BookingConfirmation from './pages/BookingConfirmation.tsx';
 import ContactPage from './pages/contact.tsx';
 import profile from './pages/Profile.tsx';
+import BookingHistory from './pages/BookingHistory.tsx';
 
 
 
@@ -28,7 +29,8 @@ export default [
   RegisterPage,
   CancelBookingPage,
   BookingConfirmation,
-  profile
+  profile,
+  BookingHistory
 ]
   // map the route property of each page component to a Route
   .map(x => (({ element: createElement(x), ...x.route }) as Route))

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../utils/AuthContext";
 import "../../sass/profile.scss";
 
@@ -52,13 +52,15 @@ export default function Profile() {
                     </div>
                 </div>
                 <div className="profile-actions profile-actions--split">
-                    <button
-                        className="unbook-btn"
-                        type="button"
-                        onClick={() => navigate("/cancel-booking")}
-                    >
-                        Gå till avbokning
-                    </button>
+
+                    <Link className="unbook-btn" to="/CancelBooking.tsx">
+                        <button className="auth-btn">Avboka</button>
+                    </Link>
+
+                    <Link className="unbook-btn" to="/BookingHistory.tsx">
+                        <button className="auth-btn">booking historik</button>
+                    </Link>
+
 
                     <button
                         className="logout-btn"
