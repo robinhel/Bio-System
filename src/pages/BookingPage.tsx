@@ -146,8 +146,6 @@ export default function BookingPage() {
 
         if (res.ok) {
             const savedBooking = await res.json();
-            console.log("backend svarar:", savedBooking);  // felsökning
-
             const newId = savedBooking.id;
 
 

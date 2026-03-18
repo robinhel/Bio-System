@@ -37,7 +37,6 @@ public static class BookingRoutes
       );
 
       var htmlBody = $@"
-        <h2>Bokningsbekräftelse</h2>
         <p>Stort tack för din bokning! Här nedan kommer relevant information:<p>
         <p><b>Film:</b> {info.movieTitle}</p>
         <p><b>Tid:</b> {info.startTime}</p>
