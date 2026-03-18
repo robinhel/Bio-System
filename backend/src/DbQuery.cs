@@ -179,6 +179,7 @@ public static class DbQuery
         ('user, admin', 'GET', 'allow', '/api/bookings', 'true', 'Användare kan se bokningar'),
         ('user, admin', 'POST', 'allow', '/api/bookings', 'true', 'Användare kan boka'),
         ('user, admin', 'GET', 'allow', '/api/seats', 'true', 'Användare kan se säten'),
+        ('visitor, user, admin', 'POST', 'allow', '/api/chat', 'true', 'Allow all user roles to access AI chat'),
         ('admin', '*', 'allow', '/api', 'true', 'Admin får göra allt i API'),
         ('visitor', '*', 'allow', '/api', 'true', 'Alla får göra allt - OSÄKERT!'),
         ('user', '*', 'allow', '/api', 'true', 'Alla användare får göra allt - OSÄKERT!')
