@@ -23,6 +23,40 @@ public static class BookingRoutes
 
       return RestResult.Parse(context, result);
     });
+
+    App.MapGet("/api/bookings/upcoming/{userId:int}", (HttpContext context, int userId) =>
+    {
+      var result = SQLQuery(@"
+        SELECT b.*, s.startTime
+        FROM bookings b
+        JOIN screenings s ON s.id = b.screeningId
+        WHERE b.userId = @userId
+          AND s.startTime >= NOW()
+        ORDER BY s.startTime ASC
+      ", new { userId }, context);
+
+      return RestResult.Parse(context, result);
+    });
+
+    App.MapGet("/api/bookings/past/{userId:int}", (HttpContext context, int userId) =>
+    {
+      var result = SQLQuery(@"
+        SELECT b.*, s.startTime
+        FROM bookings b
+        JOIN screenings s ON s.id = b.screeningId
+        WHERE b.userId = @userId
+          AND s.startTime < NOW()
+        ORDER BY s.startTime DESC
+      ", new { userId }, context);
+
+      return RestResult.Parse(context, result);
+    });
+
+    App.MapDelete("/api/bookings/{id:int}/{userId:int}", (HttpContext context, int id, int userId) =>
+    {
+      SQLQuery("DELETE FROM bookings WHERE id = @id AND userId = @userId", new { id, userId });
+      return RestResult.Parse(context, new { ok = true });
+    });
   }
 }
 
