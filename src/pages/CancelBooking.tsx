@@ -25,27 +25,35 @@ export default function CancelBookingPage() {
     const [bookingNumber, setBookingNumber] = useState("");
     const [booking, setBooking] = useState<bookings | null>(null);
     const [error, setError] = useState<string | null>(null);
+    const [success, setSuccess] = useState<string | null>(null);
 
 
     const getBooking = async () => {
         try {
+            setError(null);
+            setSuccess(null);
             const res = await fetch(`/api/bookings/bnum/${bookingNumber}`);
             const data = await res.json();
             setBooking(data);
         } catch (error) {
             setError("Kunde inte hämta bokning");
+            setBooking(null);
         }
     };
-    const canceltBooking = async () => {
+    const cancelBooking = async () => {
         try {
             const res = await fetch(`/api/bookings/bnum/${bookingNumber}/cancel`, {
                 method: "PUT"
             });
-            const data = await res.json();
-            setBooking(data);
-
-        } catch (error) {
-            setError("Kunde inte hämta bokning");
+            await res.json();
+            setSuccess("Din bokning har avbokats")
+            setError(null)
+            setBooking(null)
+            return true;
+        } catch {
+            setError("Kunde inte avboka bokning");
+            setSuccess(null)
+            return false;
         }
     };
 
@@ -70,8 +78,12 @@ export default function CancelBookingPage() {
             >
                 Hämta Bokning
             </button>
+            {success && <p className="success">{success}</p>}
             {error && <p className="error">{error}</p>}
-            {booking && (
+            {!booking && !error && !success && (
+                <p>Ingen bokning hämtad</p>
+            )}
+            {booking && booking.bookingNumber && (
                 <ul id="list">
                     <p>Email: {booking.email}</p>
                     <p>Bokningsnummer: {booking.bookingNumber}</p>
@@ -82,7 +94,7 @@ export default function CancelBookingPage() {
             {booking && booking.isAvailable && (
                 <button
                     className="cancelbooking-btn"
-                    onClick={canceltBooking}
+                    onClick={cancelBooking}
                 >
                     Avboka Bokning
                 </button>
