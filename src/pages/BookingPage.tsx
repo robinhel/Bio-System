@@ -476,19 +476,19 @@ export default function BookingPage() {
                         <Alert.Heading>Bokningssammanfattning</Alert.Heading>
                         <hr />
                         <div className="ticket-list">
-                            {adult > 0 && <p>🎟️ {adult} Vuxen</p>}
-                            {pensioner > 0 && <p>🎟️ {pensioner} Pensionär</p>}
-                            {kid > 0 && <p>🎟️ {kid} Barn</p>}
+                            {adult > 0 && <p>Antal: {adult} Vuxen</p>}
+                            {pensioner > 0 && <p>Antal: {pensioner} Pensionär</p>}
+                            {kid > 0 && <p>Antal: {kid} Barn</p>}
                         </div>
-                        <p>📍 {selectedSeats.length > 0 ? ` Valda platser: ${selectedSeats.join(", ")} ` : "Inga valda platser."}</p>
+                        <p> {selectedSeats.length > 0 ? `Valda platser: ${selectedSeats.join(", ")} ` : "Inga valda platser."}</p>
                         <p>Salong: {screening?.theaterId}</p>
-                        <p> {totalPrice > 0 && `💵 ${totalPrice}kr`} (betalning sker på plats) </p>
+                        <p> {totalPrice > 0 && `Pris: ${totalPrice}kr`} (betalning sker på plats) </p>
 
                         {screening && (
                             <>
-                                <p>📅 {screening.startTime.split("T")[0]}</p>
+                                <p>Datum: {screening.startTime.split(" ")[0]}</p>
                                 <p>
-                                    🕒 {new Date(screening.startTime).toLocaleTimeString([], {
+                                    Tid: {new Date(screening.startTime).toLocaleTimeString([], {
                                         hour: "2-digit",
                                         minute: "2-digit"
                                     })}
