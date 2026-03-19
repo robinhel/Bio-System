@@ -23,9 +23,9 @@ export default function AiChat() {
     const textareaRef = useRef<HTMLTextAreaElement>(null);
 
     // Auto-scroll to bottom when messages change
-    useEffect(() => {
+    /* useEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-    }, [messages]);
+    }, [messages]); */
 
     // Auto-resize textarea
     useEffect(() => {
