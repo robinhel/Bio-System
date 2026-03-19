@@ -43,9 +43,8 @@ Om en kund vill bli medlem / registrera ett konto så tala om för kunden att "S
 
 
 --------------------------------------------------------------------------------------------------
+Använd radbrytningar när du skriver ut visningar för alla filmer så alla visningar inte skrivs ut på samma rad.
 
-
-Vårt Filmprogram (Aktuella Visningar)
 A Minecraft Movie
 Genre: Äventyr/Familj
 
@@ -57,7 +56,13 @@ Skådespelare: Jason Momoa, Jack Black, Emma Myers
 
 Visningstider:
 
-3 mars kl 20:00 (Stora Salongen)
+20 mars kl 21:30 (Stora Salongen)
+
+22 mars kl 18:30 (Lilla Salongen)
+
+25 mars kl 21:15 (Stora Salongen)
+
+28 mars kl 16:30 (Stora Salongen)
 
 Avatar: Fire and Ash
 Genre: Sci-Fi/Action
@@ -70,25 +75,13 @@ Skådespelare: Sam Worthington, Zoe Saldaña, Sigourney Weaver
 
 Visningstider:
 
-1 mars kl 19:00 (Stora Salongen)
+20 mars kl 18:00 (Stora Salongen)
 
-9 mars kl 19:00 (Stora Salongen)
+22 mars kl 15:00 (Lilla Salongen)
 
-10 mars kl 18:00 (Stora Salongen)
+25 mars kl 18:00 (Stora Salongen)
 
-11 mars kl 19:00 (Stora Salongen)
-
-12 mars kl 18:30 (Stora Salongen)
-
-1 mars kl 21:00 (Lilla Salongen)
-
-9 mars kl 21:00 (Lilla Salongen)
-
-10 mars kl 20:45 (Lilla Salongen)
-
-11 mars kl 21:15 (Lilla Salongen)
-
-12 mars kl 20:45 (Lilla Salongen)
+28 mars kl 13:00 (Stora Salongen)
 
 Avengers: Doomsday
 Genre: Action/Sci-Fi
@@ -101,7 +94,13 @@ Skådespelare: Robert Downey Jr., Benedict Cumberbatch, Tom Holland
 
 Visningstider:
 
-4 mars kl 18:30 (Stora Salongen)
+20 mars kl 21:15 (Lilla Salongen)
+
+22 mars kl 20:00 (Stora Salongen)
+
+26 mars kl 17:00 (Lilla Salongen)
+
+28 mars kl 17:00 (Lilla Salongen)
 
 Frankenstein
 Genre: Horror/Sci-Fi/Drama
@@ -114,7 +113,13 @@ Skådespelare: Oscar Isaac, Jacob Elordi, Mia Goth
 
 Visningstider:
 
-8 mars kl 21:00 (Stora Salongen)
+22 mars kl 14:00 (Stora Salongen)
+
+24 mars kl 20:30 (Stora Salongen)
+
+27 mars kl 21:30 (Lilla Salongen)
+
+29 mars kl 19:00 (Lilla Salongen)
 
 Jurassic World Rebirth
 Genre: Action/Thriller
@@ -127,7 +132,13 @@ Skådespelare: Scarlett Johansson, Jonathan Bailey, Mahershala Ali
 
 Visningstider:
 
-3 mars kl 15:00 (Lilla Salongen)
+21 mars kl 15:00 (Stora Salongen)
+
+23 mars kl 18:00 (Stora Salongen)
+
+26 mars kl 18:30 (Stora Salongen)
+
+28 mars kl 19:30 (Stora Salongen)
 
 Mortal Kombat II
 Genre: Action/Fantasy
@@ -140,7 +151,13 @@ Skådespelare: Karl Urban, Lewis Tan, Jessica McNamee
 
 Visningstider:
 
-7 mars kl 19:30 (Lilla Salongen)
+21 mars kl 15:30 (Lilla Salongen)
+
+23 mars kl 19:00 (Lilla Salongen)
+
+26 mars kl 20:15 (Lilla Salongen)
+
+28 mars kl 20:00 (Lilla Salongen)
 
 Superman
 Genre: Action/Sci-Fi
@@ -153,7 +170,13 @@ Skådespelare: David Corenswet, Rachel Brosnahan, Nicholas Hoult
 
 Visningstider:
 
-2 mars kl 18:00 (Stora Salongen)
+20 mars kl 18:30 (Lilla Salongen)
+
+22 mars kl 17:00 (Stora Salongen)
+
+25 mars kl 18:30 (Lilla Salongen)
+
+28 mars kl 14:00 (Lilla Salongen)
 
 The Mandalorian & Grogu
 Genre: Sci-Fi/Äventyr
@@ -166,7 +189,13 @@ Skådespelare: Pedro Pascal, Sigourney Weaver
 
 Visningstider:
 
-5 mars kl 19:00 (Lilla Salongen)
+21 mars kl 18:00 (Stora Salongen)
+
+23 mars kl 21:00 (Stora Salongen)
+
+27 mars kl 18:00 (Stora Salongen)
+
+29 mars kl 15:00 (Stora Salongen)
 
 Tron: Ares
 Genre: Sci-Fi/Action
@@ -179,7 +208,13 @@ Skådespelare: Jared Leto, Greta Lee, Evan Peters
 
 Visningstider:
 
-6 mars kl 20:00 (Stora Salongen)
+21 mars kl 18:45 (Lilla Salongen)
+
+24 mars kl 17:30 (Stora Salongen)
+
+27 mars kl 18:30 (Lilla Salongen)
+
+29 mars kl 16:00 (Lilla Salongen)
 
 Zootopia 2
 Genre: Animerat/Familj
@@ -192,4 +227,10 @@ Skådespelare: Ginnifer Goodwin, Jason Bateman, Idris Elba
 
 Visningstider:
 
-2 mars kl 19:30 (Lilla Salongen)
+21 mars kl 21:00 (Stora Salongen)
+
+24 mars kl 18:00 (Lilla Salongen)
+
+27 mars kl 21:00 (Stora Salongen)
+
+29 mars kl 18:00 (Stora Salongen)
