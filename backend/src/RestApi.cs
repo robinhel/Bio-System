@@ -10,12 +10,22 @@ public static class RestApi
         App.MapGet("/api/bookings/bnum/{bookingNumber}", (
             HttpContext context, string bookingNumber
         ) =>
-            RestResult.Parse(context, SQLQueryOne(
-                $"SELECT * FROM bookings WHERE bookingNumber = @bookingNumber",
-            new { bookingNumber },
-                context
-            ))
-        );
+    {
+        var result = SQLQueryOne(
+        "SELECT * FROM bookings WHERE bookingNumber = @bookingNumber AND isAvailable = 1",
+        new { bookingNumber },
+        context
+    );
+
+        if (result == null)
+        {
+            context.Response.StatusCode = 404;
+            return RestResult.Parse(context, Obj(new { message = "Booking not found" }));
+        }
+
+        return RestResult.Parse(context, result);
+    });
+
 
         App.MapPut("/api/bookings/bnum/{bookingNumber}/cancel", (
             HttpContext context, string bookingNumber

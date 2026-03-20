@@ -1,4 +1,5 @@
 namespace WebApp;
+
 public static class Server
 {
     public static void Start()
@@ -14,6 +15,7 @@ public static class Server
         OccupiedSeats.Start();
         BookingRoutes.Start();
         getScreeningDates.Start();
+        AiChatRoutes.Start();
         RestApi.Start();
         Session.Start();
         // Start the server on port 3001

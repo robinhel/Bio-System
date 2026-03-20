@@ -55,7 +55,7 @@ public static class LoginRoutes
             Console.WriteLine("Provar skicka mail.");
             try
             {
-                EmailService.SendEmail(body.email, "Login", $"<h1>Hej {body.email}!</h1> <br> <p>Du har lyckats logga in.</p>");
+                EmailService.SendEmail(body.email, "Login", $"<h1>Hej {body.email}!</h1> <br> <p>Du har loggat in på Bio Borgen.</p> <br> <p> Var detta inte du? Vänligen byt ditt lösenord. </p>");
                 Console.WriteLine("Mail skickat!");
             }
             catch (Exception ex)
