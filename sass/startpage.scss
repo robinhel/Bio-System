@@ -96,3 +96,18 @@
         }
     }
 }
+.snacks-btn {
+  font-weight: bold;
+  font-size: 1.2rem;
+  padding: 0.8rem 2rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.snacks-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgb(56, 2, 142);
+}
+
+.snacks-btn {
+    background-color: radial-gradient(circle at top, #410000 0%, #010820 100%)
+}
