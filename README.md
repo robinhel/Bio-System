@@ -22,8 +22,8 @@ Bio Borgen är en fullstack webbapplikation för att hantera filmbokningar på e
 
 ### 1. Krav
 Säkerställ att du har följande installerat:
-* [Node.js](https://nodejs.org/) (för frontend).
-* [.NET SDK 10](https://dotnet.microsoft.com/download) (för backend).
+* [Node.js](https://nodejs.org/) (frontend).
+* [.NET SDK 10](https://dotnet.microsoft.com/download) (backend).
 * En körande [MySQL-server](https://www.mysql.com/).
 
 
@@ -31,8 +31,8 @@ Säkerställ att du har följande installerat:
 Applikationen kräver en konfigurationsfil för att ansluta till databasen och externa tjänster.
 
 1.  Gå till mappen `backend/`.
-2.  Skapa en fil med namnet `db-config.json` (baserat på mallen i systemet).
-3.  Fyll i dina anslutningsuppgifter och "hemligheter" enligt nedan:
+2.  Skapa en fil med namnet `db-config.json`.
+3.  Fyll i uppgifterna enligt nedan:
 
 ```json
 {
@@ -55,8 +55,8 @@ Applikationen kräver en konfigurationsfil för att ansluta till databasen och e
 ### 3. Starta applikationen
 Kör följande kommandon i projektets rotmapp:
 ```bash
-npm install     # Installerar frontend-beroenden
-npm run dev     # Startar både backend och frontend parallellt via Vite
+npm install     # Installerar frontend beroenden
+npm run dev     # Startar både backend och frontend via Vite
 ```
 
 
