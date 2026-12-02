@@ -36,18 +36,18 @@ Applikationen kräver en konfigurationsfil för att ansluta till databasen och e
 
 ```json
 {
-  "host": "5.189.183.23",
-  "port": 4567,
-  "username": "h25halmstad-grupp2",
-  "password": "YFWUF40566",
-  "database": "h25halmstad-grupp2",
+  "host": "din-databas-host",
+  "port": 3306,
+  "username": "ditt-användarnamn",
+  "password": "ditt-lösenord",
+  "database": "din-databas",
   "createTablesIfNotExist": true,
   "seedDataIfEmpty": true,
   "smtpServer": "smtp.gmail.com",
   "smtpPort": 587,
-  "emailUsername": "bioborgen2@gmail.com",
-  "emailPassword": "uzri fczw litr moem",
-  "aiAccessToken": "@J_ZTDZK6w[Q"
+  "emailUsername": "din-epost@example.com",
+  "emailPassword": "ditt-app-lösenord",
+  "aiAccessToken": "din-token"
 }
 ```
 

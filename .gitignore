@@ -33,3 +33,7 @@ dist-ssr
 backend/db-config.json
 backend/obj/
 backend/bin/
+
+# .NET build output
+bin/
+obj/
